@@ -67,7 +67,7 @@ function sidebarLinux(): DefaultTheme.SidebarItem[] | undefined {
       collapsed: false,
       items: [
         { text: "VPS 安全指北", link: "/pages/linux/vps_reload" },
-        { text: "H-UI 面板", link: "/pages/linux/hui" },
+        { text: "VPN 面板", link: "/pages/linux/vpn" },
         { text: "Git", link: "/pages/linux/git" },
         { text: "Cheat Sheet", link: "/pages/linux/cheat_sheet" },
         { text: "ssh", link: "/pages/linux/ssh" },

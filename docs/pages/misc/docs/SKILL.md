@@ -1,6 +1,6 @@
 # Skills
 
-Skills follow the open [Agent Skills specification](agentskills.io), making them portable across coding agent systems beyond GitHub Copilot.
+Skills follow the open [Agent Skills specification](https://agentskills.io/home), making them portable across coding agent systems beyond GitHub Copilot.
 
 > [!note] How do Agent Skills work?
 > Agents load skills through **progressive disclosure**, in three stages:

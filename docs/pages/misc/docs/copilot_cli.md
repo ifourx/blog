@@ -37,12 +37,14 @@ To reset previously approved tools, use:`/reset-allowed-tools`
 A community-created collection of custom agents, instructions, skills, hooks, workflows, and plugins to supercharge your GitHub Copilot experience.
 [Awesome GitHub Copilot](https://github.com/github/awesome-copilot#whats-in-this-repo)
 
-### Use your own model provider
+### Use your own model provider(BYOK)
 
 Run `copilot help providers` for full setup instructions.
 
 This allows the CLI to access any file path, use any tool, and access any URL without prompting for confirmation.
 Use with caution, as it grants the CLI full access and automation capabilities.
+
+See more: [Add LLM models](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models)
 
 ## Plan mode
 

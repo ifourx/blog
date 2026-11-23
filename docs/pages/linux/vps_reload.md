@@ -1,6 +1,6 @@
 # vps 安全指北
 
-vps 安全指北,以重装的 ubuntu 为例
+Ubuntu重装安全指北
 
 ## 变更 ssh 端口
 

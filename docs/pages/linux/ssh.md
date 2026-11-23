@@ -21,13 +21,14 @@ ssh-keygen -y -f fox_ed25519 >> fox_ed25519.pub
 配置指定公钥文件免密登陆服务器
 
 ```sh
-ssh-copy-id -i ~/.ssh/i4x_ed25519.pub root@192.168.xxx.xxx
+# -x: debug mode
+ssh-copy-id -x -p 998 -i ~/.ssh/i4x_ed25519.pub root@192.168.xxx.xxx
 ```
 
-使用指定公钥文件登陆服务器
+使用指定私钥文件登陆服务器
 
 ```sh
-ssh -i ~/.ssh/i4x_ed25519.pub root@192.168.xxx.xxx
+ssh -x -i ~/.ssh/i4x_ed25519 root@192.168.xxx.xxx
 ```
 
 ## ssh config
@@ -94,3 +95,7 @@ openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt \
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 \
   -in flygar_ed25519.enc -out flygar_ed25519
 ```
+
+## mosh
+
+放行 UDP 60000-61000
