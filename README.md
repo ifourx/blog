@@ -9,4 +9,10 @@
 
 # dev
 pnpm run docs:dev
+# build
+pnpm run docs:build
 ```
+
+## plugins
+
+[`VitePress Sidebar`](https://vitepress-sidebar.cdget.com/zhHans/)

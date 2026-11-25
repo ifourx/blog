@@ -28,7 +28,7 @@ html {
 
 :root {
   /* 普通文本字体 */
-  /* --vp-font-family-base: "JetBrainsMono-wght"; */
+  --vp-font-family-base: "JetBrainsMono-wght";
 
   /* 代码字体 */
   --vp-font-family-mono: "JetBrainsMonoNLNerdFontPropo-Regular";

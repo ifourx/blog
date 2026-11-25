@@ -6,6 +6,28 @@
 
 ### 使用 hyteria2 协议配置端口跳跃不生效
 
+- 是否放行了udp端口段
+
+- 确认默认网卡并转发UDP条约端口到指定端口
+
+```sh
+# 确认默认路由网卡
+ip route show default
+
+# 查看端口转发
+iptables -t nat -L PREROUTING -n -v
+
+# 如果没有, 则添加NAT转发
+# 替换eth0为实际网卡名
+# 替换 20000:30000 为实际端口段
+# 替换 33745 为实际重定向的端口
+iptables -t nat -A PREROUTING -i eth0 -p udp --dport 20000:30000 -j REDIRECT --to-ports 33745
+
+# 删除nat规则
+iptables -t nat -L PREROUTING -n -v --line-numbers
+iptables -t nat -D PREROUTING ${line-numbers}
+```
+
 ## Rules
 
 ### shadowrocket 分流规则

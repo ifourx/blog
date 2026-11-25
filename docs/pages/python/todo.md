@@ -1,29 +1,57 @@
 # TODO
 
-## 虚拟环境
+## UV
+
+pip不支持完善的项目虚拟环境管理和严格的依赖锁定, 使用uv管理python版本和虚拟环境.
+
+`uvx` 是 `uv tool run` 的简写. 它会直接在后台临时下载并运行, 用完即走, 不会在你的项目里留下任何环境配置.
+
+see more: [An extremely fast Python package and project manager](https://docs.astral.sh/uv/)
 
 ```sh
-python -m venv myvenv
-source myvenv/bin/activate
-# 退出
-deactivate
+# installation
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-## Package Manager
-
-pip不支持完善的项目虚拟环境管理和严格的依赖锁定, 使用uv管理python版本和虚拟环境
+### Python version
 
 ```sh
-uv venv myvenv2
+# View available Python versions.
+uv python list
 
-# 指定python版本
-uv venv --python 3.12 venv312
+# Install Python versions.
+uv python install 3.16
 
-# 安装当前目录下 `pyproject.toml` 文件中的依赖
-uv pip install .
+# Pin the current project to use a specific Python version.
+uv python pin 3.16
 
-# 查看依赖
-nv tree
+# Uninstall a Python version.
+uv python uninstall 3.16
+```
+
+### Projects
+
+```sh
+# Create a new Python project.
+uv init
+
+# Run a command in the project environment.
+uv run hello.py
+
+# Add a dependency to the project.
+uv add
+
+# Remove a dependency from the project.
+uv remove
+
+# Sync the project's dependencies with the environment.
+uv sync
+
+# 手动进入虚拟环境
+source myvenv/bin/activate
+
+# 退出
+deactivate
 ```
 
 ## tips
