@@ -1,5 +1,3 @@
-![Rust](/rust.svg)
-
-## Rust
+# Rust
 
 ### "Fearless Concurrency"

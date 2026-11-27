@@ -4,7 +4,7 @@
 
 ## issue
 
-### 使用 hyteria2 协议配置端口跳跃不生效
+### 使用 hyteria2 协议配置端口跳跃不生效 [2s-ui#324](https://github.com/shenaba/2s-ui/issues/324)
 
 - 是否放行了udp端口段
 

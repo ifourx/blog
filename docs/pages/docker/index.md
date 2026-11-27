@@ -1,5 +1,3 @@
-![Docker](/docker.svg)
-
-## Docker
+# Docker
 
 ### "Build once, run anywhere"

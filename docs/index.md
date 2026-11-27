@@ -68,12 +68,17 @@ features:
     # linkText: Visit /pages/docker/
 ---
 
+## Checklist 2027 TODO
+
+- [ ] linux权威指南
+- [ ] 网络是怎么样链接的
+
 ## Latest Blog Posts
 
+- [[Linux] 2s-ui 面板](/pages/linux/vpn)
+- [[AI] copilot CLI](/pages/misc/docs/copilot_cli)
 - [[Rust] 生命周期](/pages/rust/lifetime)
 - [[Rust] 所有权机制](/pages/rust/ownership)
-- [[Linux] VPS 安全指北](/pages/linux/vps_reload)
-- [[Linux] H-UI 面板](/pages/linux/hui)
 
 ## GitHub Data
 

@@ -1,5 +1,3 @@
-![Python](/python.svg)
-
-## Python
+# Python
 
 ### "import this"

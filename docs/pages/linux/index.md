@@ -1,5 +1,3 @@
-![Linux](/linux.svg)
-
-## Linux
+# Linux
 
 ### "Talk is cheap. Show me the code."

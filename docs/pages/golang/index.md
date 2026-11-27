@@ -1,5 +1,3 @@
-![Golang](/golang.svg)
-
-## Golang
+# Golang
 
 ### "Simple, Poetic, Pithy"

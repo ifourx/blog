@@ -1,5 +1,3 @@
-![Misc](/misc.svg)
-
-## Misc
+# Misc
 
 ### "Miscellaneous"

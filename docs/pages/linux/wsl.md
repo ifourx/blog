@@ -36,7 +36,8 @@ hostAddressLoopback=true
 wsl --list --online
 # install
 wsl --install <Distribution Name> [--name <Name>]
-# list of the installed Linux distributions
+
+# list of the installed Linux distributions: wsl -l -v
 wsl --list --verbose
 
 
@@ -45,6 +46,7 @@ wsl --list --verbose
 <Distribution Name> config --default-user <Username>
 # set default Distribution
 wsl --set-default <Distribution Name>
+
 # Run a specific Linux distribution with a specific user
 # wsl -d ubuntu -u root
 wsl --distribution <Distribution Name> --user <User Name>
