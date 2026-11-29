@@ -95,7 +95,3 @@ openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt \
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 \
   -in flygar_ed25519.enc -out flygar_ed25519
 ```
-
-## mosh
-
-放行 UDP 60000-61000

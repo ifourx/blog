@@ -38,7 +38,7 @@ iptables -t nat -D PREROUTING ${line-numbers}
 
 ### clash 分流规则
 
-[clash规则](https://testingcf.jsdelivr.net/gh/ifourx/rules@main/clash.yaml)
+[clash规则](https://testingcf.jsdelivr.net/gh/ifourx/rules@main/rules.yaml)
 
 ### 网速影响
 
