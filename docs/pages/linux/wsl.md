@@ -14,7 +14,9 @@ Windows Subsystem for Linux
 > [!TIP] Tip
 > WSL Settings can be found in the Start menu.
 
-网络模式镜像, 主机地址环回, 自动内存回收
+网络模式镜像, 主机地址环回, 自动内存回收;
+
+`networkingMode=mirrored`: wsl的`127.0.0.1`就是windows的`127.0.0.1`, 所以wsl中的clash代理的监听地址可以直接使用`127.0.0.1`, 而不需要是宿主机windows的IP地址.
 
 ```ini
 [wsl2]

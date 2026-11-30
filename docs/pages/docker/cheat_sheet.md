@@ -1,3 +1,5 @@
+# cheat sheet
+
 ## Installation
 
 官方文档: [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
@@ -9,39 +11,42 @@
 
 > Docker daemon (dockerd) 进程是由 systemd 管理，普通的 `export http_proxy` 对它不起作用。此代理只会影响dockerd拉取镜像(docker pull), 连接registry等操作.
 
-创建 Docker 服务的 systemd 配置目录
-
 ```sh
-sudo mkdir -p /etc/systemd/system/docker.service.d
-```
+sudo tee /etc/docker/daemon.json >/dev/null <<EOF
+{
+  "proxies": {
+    "http-proxy": "http://192.168.50.125:7890",
+    "https-proxy": "http://192.168.50.125:7890",
+    "no-proxy": "localhost,127.0.0.1,::1,127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.internal,.local"
+  }
+}
+EOF
 
-创建或编辑 `http-proxy.conf` 文件
+# 验证config, 正确返回 "configuration OK"
+sudo dockerd --validate --config-file=/etc/docker/daemon.json
 
-`sudo vim /etc/systemd/system/docker.service.d/http-proxy.conf`
-
-```ini
-[Service]
-Environment="HTTP_PROXY=http://127.0.0.1:7890"
-Environment="HTTPS_PROXY=http://127.0.0.1:7890"
-Environment="NO_PROXY=localhost,127.0.0.0/8"
-```
-
-重启
-
-```sh
+# 重启docker
 sudo systemctl daemon-reload
 sudo systemctl restart docker
 sudo systemctl status docker
+
+# 验证
+docker run --rm alpine sh -c 'env | grep -i _proxy'
+docker info | grep -i proxy
 ```
 
 ### Docker CLI 代理
 
 编辑`~/.docker/config.json`文件, 当 CLI 发起容器 build、run、create 操作时，CLI 会自动注入这些环境变量到容器内部.
 
-Clash需要开启允许局域网模式(allow lan mode),ip需要替换为宿主机(比如wsl)的ip, 如果wsl配置了`networkingMode=mirrored`,ip也可以是windows的ip.
-
 ::: tip
-如果container是 `--net=host` 可以用 `127.0.0.1:7890`
+
+1. Clash需要开启允许局域网模式(allow lan mode)
+
+2. 如果是虚拟机下, IP需要替换为有clash客户端运行的主机的IP(比如windows的IP).
+
+3. 如果是wsl下, 且配置了`networkingMode=mirrored`, wsl下的clash代理的监听地址也可以是`127.0.0.1`, 再如果container使用的是 `--net=host`, 那 Docker CLI 代理监听地址也可以用 `127.0.0.1:7890`
+
 :::
 
 ```json
@@ -50,10 +55,32 @@ Clash需要开启允许局域网模式(allow lan mode),ip需要替换为宿主�
     "default": {
       "httpProxy": "http://192.168.50.125:7890",
       "httpsProxy": "http://192.168.50.125:7890",
-      "noProxy": "localhost,127.0.0.1,192.168.*,10.*,172.*"
+      "noProxy": "localhost,127.0.0.1,::1,127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.internal,.local"
     }
   }
 }
+```
+
+### shell环境变量
+
+> no_proxy的优先级最高, 如果命中, 直接跳过
+
+```sh
+export https_proxy=http://192.168.50.125:7890 \
+       http_proxy=http://192.168.50.125:7890 \
+       all_proxy=http://192.168.50.125:7890 \
+       no_proxy=localhost,127.0.0.1,::1
+```
+
+验证
+
+```sh
+docker run --rm -d --name demo -p 18080:80 nginx:alpine
+
+# 返回 HTTP/1.1 200 OK
+curl -sI http://127.0.0.1:18080 | head -1
+
+docker rm -f demo
 ```
 
 ## Dockerfile

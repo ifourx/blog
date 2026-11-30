@@ -33,7 +33,12 @@ ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/git-open
 
 插件: [fzf](https://github.com/junegunn/fzf)
 
-```sh
+- `CTRL-T`: Paste the selected files and directories onto the command-line
+- `CTRL-R`: Paste the selected command from history onto the command-line
+  > Press `ALT-R` to toggle "raw" mode where you can see the surrounding items of a match. In this mode, you can press `CTRL-N` and `CTRL-P` to move between the matching items only.
+- `ALT-C`: cd into the selected directory
+
+```sh [installaion]
 # Debian 9+/Ubuntu 19.10+
 sudo apt install -y fzf
 ```

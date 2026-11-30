@@ -132,7 +132,7 @@ nft flush table inet mytest # 清空表内规则, 保留表
 
 ## `/etc/nftables.conf`
 
-```conf
+```sh
 #!/usr/sbin/nft -f
 
 flush ruleset
