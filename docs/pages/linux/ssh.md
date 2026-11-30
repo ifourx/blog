@@ -13,7 +13,7 @@ ssh-keygen -t ed25519 -N "" -C "" -f ~/.ssh/i4x_ed25519
 私钥生成公钥,需要先将私钥文件的权限改成 0600,`chmod 0600 i4x_ed25519`
 
 ```sh
-ssh-keygen -y -f fox_ed25519 >> fox_ed25519.pub
+ssh-keygen -y -f fox_ed25519 > fox_ed25519.pub
 ```
 
 ## vps 免密登录
