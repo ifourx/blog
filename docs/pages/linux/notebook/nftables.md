@@ -112,22 +112,35 @@ sudo nft add chain inet mytest mychain '{ type filter hook input priority 0; pol
 # 3. 在mychain上添加规则: 放行22/tcp端口
 sudo nft add rule inet mytest mychain tcp dport 22 accept
 # 3.1 按源地址
-sudo nft add rule inet mytest input ip saddr 192.168.1.0/24 accept
+sudo nft add rule inet mytest mychain ip saddr 192.168.1.0/24 accept
 sudo nft add rule inet mytest mychain ip saddr !=10.0.0.5 drop
 # 3.2 按端口
-sudo nft add rule inet mytest input tcp dport 80 accept
-sudo nft add rule inet mytest input tcp dport 8000-8100 accept
-sudo nft add rule inet mytest input tcp dport { 22, 80, 443 } accept
+sudo nft add rule inet mytest mychain tcp dport 80 accept
+sudo nft add rule inet mytest mychain tcp dport 8000-8100 accept
+sudo nft add rule inet mytest mychain tcp dport { 22, 80, 443 } accept # [!code warning] 注意花括号的空格, 避免被shell展开
 # 3.3 按接入口
-sudo nft add rule inet mytest input iifname "eth0" accept
-sudo nft add rule inet mytest input iifname "lo" accept
+sudo nft add rule inet mytest mychain iifname "eth0" accept
+sudo nft add rule inet mytest mychain iifname "lo" accept
 # 3.4 协议 + 传输层端口（一条规则同时管 TCP/UDP，比如 DNS）
-sudo nft add rule inet mytest input meta l4proto { tcp, udp } th dport 53 accept
+sudo nft add rule inet mytest mychain meta l4proto { tcp, udp } th dport 53 accept
 
 # 4. 删除
 nft delete chain inet mytest mychain # 删链
 nft delete table inet mytest # 删表
 nft flush table inet mytest # 清空表内规则, 保留表
+
+# 4.1 删除mychain中的某条rule
+nft -a list chain inet mytest mychain # 查看并拿到handle
+nft delete rule inet mytest mychain handle <N>
+```
+
+端口重定向
+
+```sh
+# 表名: hy2  链名: my_preroute
+nft add table inet hy2
+nft add chain inet hy2 my_preroute '{ type nat hook prerouting priority dstnat; }'
+nft add rule inet hy2 my_preroute iifname "eth0" udp dport 20000-30000 redirect to :33745
 ```
 
 ## `/etc/nftables.conf`
@@ -158,6 +171,7 @@ table inet my_table {
         iif lo accept comment "Allow loopback traffic"
         ct state invalid drop comment "Drop invalid connections"
         fib daddr . iif type != { local, broadcast, multicast } drop comment "Drop packets if the destination IP address is not configured on the incoming interface (strong host model)"
+        # 连接追踪状态为{ established, related, dnat }直接放行
         ct state { established, related } accept comment "Accept traffic originated from us"
 
         meta l4proto { icmp, ipv6-icmp } accept comment "Accept ICMP"
@@ -169,11 +183,17 @@ table inet my_table {
         ip6 saddr @LANv6 accept comment "Connections from private IP address ranges"
 		ip saddr @LANv4 accept comment "Connections from private IP address ranges"
 
-        tcp dport 22 accept comment "Accept SSH on port 22"
 		# meta l4proto { tcp, udp } th dport { http, https, 8008, 8080, 8000-8100, 9000-9100 } accept
+        tcp dport { 22, 998 } accept # [!code warning] 998
+        udp dport { 32910 } accept # [!code warning] 32910
 
         counter comment "Count any other traffic"
 	}
+
+    chain my_preroute {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "eth0" udp dport 20000-30000 redirect to :32910  # [!code warning] 将 20000-30000/udp nat 到 :32910
+    }
 
 	chain my_forward {
 		type filter hook forward priority filter; policy accept;

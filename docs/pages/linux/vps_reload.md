@@ -1,5 +1,7 @@
 # Ubuntu 安全指北
 
+Operating System: Ubuntu 26.04.1 LTS
+
 ## General
 
 ```sh
@@ -9,14 +11,6 @@ apt update && apt upgrade && apt autoremove -y
 # 设置时区
 timedatectl set-timezone Asia/Shanghai
 ```
-
-## nftables
-
-::: danger
-配置文件`/etc/nftables.conf`中需要**放行ssh端口**后再启用nftables, 不然会连不上服务器
-:::
-
-see more: [notebook/nftables.md](notebook/nftables.md)
 
 ## sshd
 
@@ -40,17 +34,32 @@ visudo
 # ifox	ALL=(ALL:ALL) NOPASSWD:ALL
 ```
 
-### 密钥免密登录
-
-对刚才创建的用户`ifox`配置免密登录, see more: [vps-免密登录](ssh.md#vps-免密登录)
+###
 
 ### sshd_config
 
 ::: warning sshd_config
 Unless noted otherwise, for each keyword, the **first obtained value** will be used.
 
-每个keyword, 先出现的被读进内存, 所以后面的同名keyword没用.
+每个keyword, 先出现的被读进内存, 第一个取值生效, 所以后面的同名keyword没用.
 :::
+
+`vim /etc/ssh/sshd_config.d/00-my_sshd_config.conf`
+
+- 变更ssh端口
+- 服务器保活
+
+```sh
+# 变更ssh端口
+Port 998
+
+# 服务器每 60 秒发一次心跳(保活)
+ClientAliveInterval 60
+```
+
+- **密钥免密登录**
+
+对刚才创建的用户`ifox`配置免密登录, see more: [vps-免密登录](ssh.md#vps-免密登录)
 
 `vim /etc/ssh/sshd_config.d/00-my_sshd_config.conf`
 
@@ -58,20 +67,14 @@ Unless noted otherwise, for each keyword, the **first obtained value** will be u
 - 禁止 root 用户登录
 
 ```sh
-# 变更ssh端口
-Port 998
-
 # 禁止密码验证登录。
-# 如果启用(yes)的话,RSA认证登录就没有意义了，需要取消注释修改为 no
+# 如果启用(yes)的话,公钥认证登录就没有意义了，需要取消注释修改为 no
 PasswordAuthentication no
+# PubkeyAuthentication yes # 默认就是yes, 允许使用公钥认证登录
 
 # 禁用root账户登录，非必要;
 # 这里只是禁止root用户登录,vps上还是可以使用root用户执行命令
 PermitRootLogin no
-
-# 服务器每 60 秒发一次心跳(保活)
-ClientAliveInterval 60
-
 ```
 
 验证
@@ -87,6 +90,14 @@ systemctl restart ssh.socket
 # 查看端口变更是否生效
 systemctl status ssh.socket
 ```
+
+## nftables
+
+::: danger
+配置文件`/etc/nftables.conf`中需要**放行ssh端口**后再启用nftables, 不然会连不上服务器
+:::
+
+see more: [notebook/nftables.md](notebook/nftables.md)
 
 ## TCP 拥塞控制算法
 

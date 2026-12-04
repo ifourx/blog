@@ -142,6 +142,29 @@ ENTRYPOINT ["bin/rpc_server"]
 CMD [ "--address=:14700" ]
 ```
 
+## docker compose
+
+```sh
+docker compose up -d # 创建并后台启动
+docker compose up -d --build  # 先重建镜像再启动
+docker compose up -d --force-recreate # 强制重建容器（配置没变也重建）
+
+docker compose ps # 当前项目
+
+# 校验
+docker compose config -q # 只检查语法, 出错返回非0
+docker compose config  # 校验/查看合并后的配置
+docker compose ls -a   # 列出所有项目
+
+# 停/启/重启（保留容器）
+docker compose stop / start / restart
+# 停止并删除容器, 网络, 数据卷, 和镜像
+docker compose down --rmi all
+
+# 查看日志
+docker compose logs -f --tail=50
+```
+
 ## Troubleshooting
 
 ### devcontainer proxy
