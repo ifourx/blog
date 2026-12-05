@@ -2,13 +2,17 @@
 
 使用 [2s-ui 面板](https://github.com/shenaba/2s-ui)
 
+## 入站
+
+vless + reallity
+
 ## issue
 
 ### 使用 hyteria2 协议配置端口跳跃不生效 [2s-ui#324](https://github.com/shenaba/2s-ui/issues/324)
 
-- 是否放行了udp端口段
+- 是否放行了udp端口
 
-- 确认默认网卡并转发UDP条约端口到指定端口
+- 确认默认网卡并重定向UDP跳跃端口到指定端口
 
 ::: code-group
 
@@ -20,7 +24,7 @@ nft add table inet my_table
 nft add chain inet my_table my_preroute '{ type nat hook prerouting priority dstnat; }'
 
 # add rule
-nft add rule inet my_table my_preroute iifname "eth0" udp dport 20000-30000 redirect to :33745
+nft add rule inet my_table my_preroute iifname "eth0" udp dport 20000-30000 redirect to :32910
 ```
 
 ```sh [iptables]
@@ -34,7 +38,7 @@ iptables -t nat -L PREROUTING -n -v
 # 替换eth0为实际网卡名
 # 替换 20000:30000 为实际端口段
 # 替换 33745 为实际重定向的端口
-iptables -t nat -A PREROUTING -i eth0 -p udp --dport 20000:30000 -j REDIRECT --to-ports 33745
+iptables -t nat -A PREROUTING -i eth0 -p udp --dport 20000:30000 -j REDIRECT --to-ports 32910
 
 # 删除nat规则
 iptables -t nat -L PREROUTING -n -v --line-numbers
@@ -42,6 +46,12 @@ iptables -t nat -D PREROUTING ${line-numbers}
 ```
 
 :::
+
+### hyteria2 开启 obfs
+
+入站如果没有开启 obfs, 会有概率导致 QUIC 的协议特征被识别, 从而被分类打进低优先级 QoS 桶;
+
+使用 `salamander` 改变流量外形, 对抗"被分类".
 
 ## Rules
 
