@@ -10,15 +10,17 @@
 
 /* 字体 */
 @font-face {
-  font-family: "JetBrainsMono-wght";
-  src: url("/fonts/JetBrainsMono-wght.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "JetBrainsMonoNLNerdFontPropo-Regular";
   src: url("/fonts/JetBrainsMonoNLNerdFontPropo-Regular.woff2") format("woff2");
   font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "inter";
+  src: url("/fonts/Inter-VariableFont_opsz,wght.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
 }
 
 html {
@@ -28,7 +30,7 @@ html {
 
 :root {
   /* 普通文本字体 */
-  /* --vp-font-family-base: "JetBrainsMono-wght"; */
+  --vp-font-family-base: "inter";
 
   /* 代码字体 */
   --vp-font-family-mono: "JetBrainsMonoNLNerdFontPropo-Regular";
@@ -36,3 +38,36 @@ html {
   /* 控制整个页面布局（内容+右侧目录导航）的最大宽度 */
   /* --vp-layout-max-width: 2440px; */
 }
+
+/* 2026-12-06 */
+/* 在代码块区域使用terminal和copilot来渲染图标 */
+/* 为代码块顶部预留徽章空间，并建立定位上下文 */
+.vp-doc div[class*="language-terminal"],
+.vp-doc div[class*="language-copilot"] {
+  padding-top: 20px;
+}
+
+/* 在代码块内部左上角渲染 Shields.io 徽章 */
+.vp-doc div[class*="language-terminal"]::after,
+.vp-doc div[class*="language-copilot"]::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  height: 20px;
+  width: 200px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  z-index: 2;
+}
+
+/* Terminal 徽章 */
+.vp-doc div[class*="language-terminal"]::after {
+  background-image: url("/Terminal-text.svg");
+}
+
+/* Copilot CLI 徽章 */
+.vp-doc div[class*="language-copilot"]::after {
+  background-image: url("/CLI-Prompt-text.svg");
+}
+/* 2026-12-06 done*/

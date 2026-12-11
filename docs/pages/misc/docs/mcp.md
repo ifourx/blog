@@ -1,12 +1,12 @@
 # MCP
 
-[MCP (Model Context Protocol)](https://modelcontextprotocol.io/docs/getting-started/intro) is an open-source standard for connecting AI applications to external systems.
+An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/docs/getting-started/intro) server is a service that allows AI applications, such as Copilot, to connect to external data sources and tools.
 
 For installation instructions, available tools, and URLs for specific MCP servers, see the GitHub [MCP Registry](https://github.com/mcp/).
 
 For more information, see [Adding MCP servers for GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
-## with GitHub Copilot
+## with GitHub Copilot (vscode)
 
 The [GitHub MCP Server](https://github.com/github/github-mcp-server) connects AI tools directly to GitHub's platform. This gives AI agents, assistants, and chatbots the ability to read repositories and code files, manage issues and PRs, analyze code, and automate workflows. All through natural language interactions.
 
@@ -41,3 +41,12 @@ In the `.vscode/mcp.json` file, click the **Start** button and accept the prompt
 ## MCP servers
 
 [Context7 Platform](https://github.com/upstash/context7) - Up-to-date Code Docs For Any Prompt
+
+::: code-group
+```copilot
+/mcp
+```
+```terminal
+copilot mcp --help
+```
+:::

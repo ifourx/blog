@@ -9,22 +9,37 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/home)
 > 2. **Activation**: When a task matches a skill's description, the agent reads the full SKILL.md instructions into context.
 > 3. **Execution**: The agent follows the instructions, optionally executing bundled code or loading referenced files as needed.
 
-For **project skills**, specific to a single repository, create a `.github/skills`, `.claude/skills`, or `.agents/skills` directory in your repository.
+For **project skills (repo-level)**, specific to a single repository, create a `.github/skills/`, `.claude/skills/`, or `.agents/skills/` directory in your repository.
 
-For **personal skills**, shared across projects, create a `~/.copilot/skills` or `~/.agents/skills` directory in your local home directory.
+For **personal skills (user-level)**, shared across projects, create a `$HOME/.copilot/skills/` or `$HOME/.agents/skills/` directory in your local home directory.
 
 Within the `skills` directory, create a subdirectory for your new skill. Each skill should have its own directory (for example, `.github/skills/webapp-testing`).
 
-In your skill subdirectory, create a `SKILL.md` file(**MUST be "SKILL.md"**) containing your skill's instructions.
+In your skill subdirectory, create a `SKILL.md` file containing your skill's instructions.
+
+::: important
+Skill files must be named `SKILL.md`.
+:::
 
 ## Agent skills
 
 - [LSP server](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/add-lsp-servers)
 
-## Skills和MCP的区别
+## 安装与卸载
 
-**MCP** connects agent to data.
+Awesome GitHub Copilot repository: 
 
-**Skills** teach agent what to do with that data.
+`/skills`: 管理skills, 启用或禁用
 
-> skills能干大部分MCP的活, 但安全性和稳定性远不如MCP, skills适合轻量化的scripts, 大部分情况下是结合起来使用.
+```sh
+# copilot skill --help
+copilot skill list
+copilot skill add
+copilot skill {remove, enable, disable} <name>
+
+# copilot mcp --help
+
+# copilot plugin --help
+copilot plugin list
+copilot plugin {install, uninstall, update, enable, disable} <name>
+```

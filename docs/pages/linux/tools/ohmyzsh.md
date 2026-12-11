@@ -4,6 +4,11 @@
 
 ```sh
 sudo apt install -y zsh
+
+# homebrew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# starship
 ```
 
 see more: [Basic Installation](https://github.com/ohmyzsh/ohmyzsh?tab=readme-ov-file#basic-installation)
@@ -45,7 +50,7 @@ sudo apt install -y fzf
 
 ## config
 
-```ini
+```sh
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
@@ -153,4 +158,7 @@ export LANG=en_US.UTF-8
 
 # starship
 eval "$(starship init zsh)"
+
+# homebrew
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 ```

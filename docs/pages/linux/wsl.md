@@ -29,6 +29,16 @@ hostAddressLoopback=true
 
 参考: [Main WSL settings](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#main-wsl-settings)
 
+## 代理
+
+因为网络模式使用的是 `networkingMode=mirrored`, 所以WSL的网络环境就是宿主机windows的网络环境, 也就不需要重新声明下面的代理环境变量, 因为已经从windows复刻过来了
+
+```sh
+export https_proxy=http://127.0.0.1:7897 \
+       http_proxy=http://127.0.0.1:7897 \
+       all_proxy=socks5://127.0.0.1:7897
+```
+
 ## Basic commands
 
 ### Install

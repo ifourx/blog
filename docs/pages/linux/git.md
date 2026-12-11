@@ -131,6 +131,12 @@ git remote add origin <git@github.com>:你的用户名/仓库名.git
 
 # 查看remote的地址
 git remote -v
+
+# 将本地分支重命名为main
+git branch -M main
+
+# -u: 将本地main分支与origin上的main分支绑定. 方便以后直接git push | git pull
+git push -u origin main
 ```
 
 查看更新后的配置 `cat .git/config`

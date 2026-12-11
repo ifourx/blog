@@ -16,6 +16,11 @@ const vitePressOptions: UserConfig<DefaultTheme.Config> = {
   // LaTeX support
   markdown: {
     math: true,
+    // 别名, 作用: 配合`my-fonts.css`中的自定义css在代码块区域右上角渲染图标
+    languageAlias: {
+      terminal: "bash",
+      copilot: "txt",
+    },
   },
 };
 
