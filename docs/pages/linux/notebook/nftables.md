@@ -184,7 +184,7 @@ table inet my_table {
 		ip saddr @LANv4 accept comment "Connections from private IP address ranges"
 
 		# meta l4proto { tcp, udp } th dport { http, https, 8008, 8080, 8000-8100, 9000-9100 } accept
-        tcp dport { 22, 80, 443, 998, 2095, 2096, 32920 } accept # [!code warning] 998
+        tcp dport { 22, 80, 443, 998, 2095, 2096, 5201, 32920 } accept # [!code warning] 998
         udp dport { 32910 } accept # [!code warning] 32910
 
         counter comment "Count any other traffic"

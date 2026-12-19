@@ -33,7 +33,7 @@ To reset previously approved tools, use:`/reset-allowed-tools`
 
 Run `copilot help providers` for full setup instructions.
 
-See more: [Add LLM models](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models)
+See more: [BYOK configured by users](https://docs.github.com/en/copilot/concepts/models/bring-your-own-key)
 
 `vim ~/.copilot/providers.json`
 
